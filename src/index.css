@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Leaflet marker / popup styling --- */
+
+.station-marker,
+.user-marker {
+  background: transparent;
+  border: none;
+}
+
+.station-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--pin-color, #16a34a);
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.station-pin--antenna {
+  color: #ffffff;
+}
+
+.station-pin--antenna svg {
+  width: 13px;
+  height: 13px;
+}
+
+.station-marker:hover .station-pin {
+  transform: scale(1.15);
+}
+
+.station-pin.station-pulse {
+  animation: station-pulse 1.2s ease-out infinite;
+}
+
+@keyframes station-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--pin-color, #16a34a);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(0, 0, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+.user-pin {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 3px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.station-popup .station-popup__title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.station-popup .station-popup__time {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.station-popup .station-popup__note {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #b45309;
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 4px;
+}
+
+/* --- Smartwatch vibration --- */
+
+@keyframes watch-vibrate {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-1.5px, 1px) rotate(-0.6deg);
+  }
+  40% {
+    transform: translate(1.5px, -1px) rotate(0.6deg);
+  }
+  60% {
+    transform: translate(-1px, -1.5px) rotate(-0.4deg);
+  }
+  80% {
+    transform: translate(1px, 1.5px) rotate(0.4deg);
+  }
+}
+
+.animate-vibrate {
+  animation: watch-vibrate 0.45s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vibrate,
+  .station-pin.station-pulse {
+    animation: none;
+  }
+}
